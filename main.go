@@ -2,14 +2,14 @@ package main
 
 import (
 	"bufio"
+	"fmt"
 	"log"
 	"os"
-	"strings"
 	"strconv"
-	"fmt"
+	"strings"
 )
 
-func readFiles () ([]City, County) {
+func readFiles() ([]City, County) {
 	city, c_err := os.Open("city.txt")
 	roads, r_err := os.Open("roads.txt")
 	if c_err != nil {
@@ -97,7 +97,7 @@ func main() {
 	for i := range city_data {
 		if strings.EqualFold(city_data[i].code, to_city_code) {
 			to_id = i
-		} 
+		}
 		if strings.EqualFold(city_data[i].code, from_city_code) {
 			from_id = i
 		}
@@ -110,16 +110,37 @@ func main() {
 		fmt.Printf("Invalid city code: %s\n", os.Args[2])
 		os.Exit(1)
 	}
+	println("Author: Kevin Antunes and Morlae Letuli")
+	println("Course: CS311 (Data structures and Algorithms)")
+	println("Description: Program to find the shortest route between cities")
+	println("----------------------------------------------------------------")
+	fmt.Printf("From City: %s, Population %d, Elevation %d\n", city_data[from_id].name, city_data[from_id].pop, city_data[from_id].elev)
+	fmt.Printf("To City: %s, Population %d, Elevation %d\n", city_data[to_id].name, city_data[to_id].pop, city_data[to_id].elev)
+	println("----------------------------------------------------------------")
 
-	//only prints direct roads right now
-	fmt.Printf("Direct road from %s to %s is: %d miles\n",
-			  city_data[from_id].code, city_data[to_id].code, county.roads[from_id][to_id])
+	path, distance := Dijkstra(city_data, county, from_id, to_id)
+
+	if distance == -1 {
+		fmt.Printf("No route from %s to %s\n",
+			city_data[from_id].code, city_data[to_id].code)
+		return
+	}
+	fmt.Printf("The shortest distance from %s to %s is %d\nthrough the route: ",
+		city_data[from_id].name, city_data[to_id].name, distance)
+
+	for i, cityID := range path {
+		if i > 0 {
+			fmt.Print("->")
+		}
+		fmt.Print(city_data[cityID].name)
+	}
+	fmt.Println()
 
 	//MOCK: testing data configuration (data retrieval works)
 	// for from, tos := range county.roads {
 	// 	for to, dist := range tos {
 	// 		fmt.Printf("From %s to %s is: %d miles\n",
-	// 					city_data[from].code, 
+	// 					city_data[from].code,
 	// 					city_data[to].code, dist)
 	// 	}
 	// }
