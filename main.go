@@ -83,12 +83,12 @@ func readFiles () ([]City, County) {
 }
 
 func main() {
-	from_city_code := os.Args[1]
-	to_city_code := os.Args[2]
 	if len(os.Args) != 3 {
 		fmt.Println("Usage: go run . <FROM_CODE> <TO_CODE>")
 		os.Exit(1)
 	}
+	from_city_code := os.Args[1]
+	to_city_code := os.Args[2]
 
 	city_data, county := readFiles()
 
@@ -103,11 +103,11 @@ func main() {
 		}
 	}
 	if from_id == -1 {
-		fmt.Printf("Invalid city code: %s\n", os.Args[0])
+		fmt.Printf("Invalid city code: %s\n", os.Args[1])
 		os.Exit(1)
 	}
 	if to_id == -1 {
-		fmt.Printf("Invalid city code: %s\n", os.Args[1])
+		fmt.Printf("Invalid city code: %s\n", os.Args[2])
 		os.Exit(1)
 	}
 
