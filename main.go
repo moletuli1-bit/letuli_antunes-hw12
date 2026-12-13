@@ -110,13 +110,13 @@ func main() {
 		fmt.Printf("Invalid city code: %s\n", os.Args[2])
 		os.Exit(1)
 	}
-	println("Author: Kevin Antunes and Morlae Letuli")
-	println("Course: CS311 (Data structures and Algorithms)")
-	println("Description: Program to find the shortest route between cities")
-	println("----------------------------------------------------------------")
-	fmt.Printf("From City: %s, Population %d, Elevation %d\n", city_data[from_id].name, city_data[from_id].pop, city_data[from_id].elev)
-	fmt.Printf("To City: %s, Population %d, Elevation %d\n", city_data[to_id].name, city_data[to_id].pop, city_data[to_id].elev)
-	println("----------------------------------------------------------------")
+	// println("Author: Kevin Antunes and Morlae Letuli")
+	// println("Course: CS311 (Data structures and Algorithms)")
+	// println("Description: Program to find the shortest route between cities")
+	// println("----------------------------------------------------------------")
+	// fmt.Printf("From City: %s, Population %d, Elevation %d\n", city_data[from_id].name, city_data[from_id].pop, city_data[from_id].elev)
+	// fmt.Printf("To City: %s, Population %d, Elevation %d\n", city_data[to_id].name, city_data[to_id].pop, city_data[to_id].elev)
+	// println("----------------------------------------------------------------")
 
 	path, distance := Dijkstra(city_data, county, from_id, to_id)
 
